@@ -8,6 +8,32 @@ every block you find pays the block reward straight to your wallet, apart
 from the 2.5% developer fee described under DEVELOPER FEE below. There is no
 pool.
 
+==============================================================================
+ DISCLAIMER - USE AT YOUR OWN RISK
+==============================================================================
+
+This software is provided "as is", without warranty of any kind, express or
+implied. By downloading, building or running it you accept full
+responsibility for any outcome.
+
+GPU mining pushes hardware hard. This software can run your GPUs at high load
+and, where you enable it, adjust clocks, power limits and fan speeds. That
+carries real risk of damage to or failure of GPUs, power supplies or other
+components, overheating, electrical fault, increased power costs, or fire.
+You alone are responsible for your hardware, cooling, power delivery,
+temperature limits and overclock/undervolt settings. The temperature and
+safety limits in this software are conveniences, not guarantees.
+
+To the maximum extent permitted by law, the author(s) and contributors
+(including CodeGenesisAI) accept NO liability for any damage, loss, cost or
+injury - direct, indirect, incidental or consequential - arising from the
+use, misuse or inability to use this software, including hardware damage,
+data loss, downtime, lost or unrecoverable coins, or lost revenue.
+
+Cryptocurrency mining may be regulated or restricted where you live, and
+mining rewards (including any testnet or mainnet coins) may have no value.
+Ensuring your use is lawful and your setup is safe is entirely up to you.
+
 Everything can be set on one command line:
 
   Windows:

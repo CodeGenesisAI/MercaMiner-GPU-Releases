@@ -4,6 +4,8 @@ Solo OpenCL GPU miner for **Mercatura (MCA)**: MercaHash V1 and V2, NVIDIA and
 AMD, Windows and Linux. This repository hosts the ready-to-run downloads and the
 user manual. It does not contain source code.
 
+> ⚠️ **Use at your own risk** — GPU mining stresses hardware and can damage it. No warranty, no liability. See [Disclaimer](#disclaimer).
+
 ## Download — v0.5.9
 
 | Platform | File |
@@ -61,6 +63,18 @@ The complete option reference, API fields and troubleshooting are in
 ## Developer fee
 
 This miner includes a **2.5% developer fee**: for about 2.5% of the time it is running, it mines to the developer's address instead of yours; the other 97.5% goes to your wallet. It is shown at startup on the `Dev fee:` line and noted in the log when it switches. On testnet this is testnet coins (no value); there is no fee on regtest; mainnet has no fee until Mercatura mainnet launches.
+
+## Disclaimer
+
+**Use at your own risk.** MercaMiner GPU is provided "as is", without warranty of any kind, express or implied. By downloading, building, or running this software you accept full responsibility for any outcome.
+
+GPU mining pushes hardware hard. This software can run your GPUs at high load and, where you enable it, adjust clocks, power limits, and fan speeds. That carries real risk of **damage to or failure of GPUs, power supplies, or other components, overheating, electrical fault, increased power costs, or fire.** You are solely responsible for your hardware, cooling, power delivery, temperature limits, and overclock/undervolt settings. The temperature and safety limits in this software are conveniences, not guarantees.
+
+To the maximum extent permitted by law, the author(s) and contributors (including CodeGenesisAI) accept **no liability** for any damage, loss, cost, or injury — direct, indirect, incidental, or consequential — arising from the use, misuse, or inability to use this software, including hardware damage, data loss, downtime, lost or unrecoverable coins, or lost revenue.
+
+Cryptocurrency mining may be regulated or restricted where you live, and mining rewards (including any testnet or mainnet coins) may have no value. Ensuring your use is lawful and that your setup is safe is entirely up to you.
+
+---
 
 ## License
 
