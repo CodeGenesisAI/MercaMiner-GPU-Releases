@@ -6,15 +6,20 @@ user manual. It does not contain source code.
 
 > ⚠️ **Use at your own risk** — GPU mining stresses hardware and can damage it. No warranty, no liability. See [Disclaimer](#disclaimer).
 
-## Download — v0.5.9
+## Download — v0.6.2
 
 | Platform | File |
 | --- | --- |
-| Windows (64-bit) | [`MercaMiner-GPU-v0.5.9-win64.zip`](downloads/v0.5.9/MercaMiner-GPU-v0.5.9-win64.zip) |
-| Linux (64-bit) | [`MercaMiner-GPU-v0.5.9-linux-x64.tar.gz`](downloads/v0.5.9/MercaMiner-GPU-v0.5.9-linux-x64.tar.gz) |
+| Windows (64-bit) | [`MercaMiner-GPU-v0.6.2-win64.zip`](downloads/v0.6.2/MercaMiner-GPU-v0.6.2-win64.zip) |
+| Linux (64-bit) | [`MercaMiner-GPU-v0.6.2-linux-x64.tar.gz`](downloads/v0.6.2/MercaMiner-GPU-v0.6.2-linux-x64.tar.gz) |
 
-SHA-256 checksums: [`downloads/v0.5.9/SHA256SUMS.txt`](downloads/v0.5.9/SHA256SUMS.txt).
+SHA-256 checksums: [`downloads/v0.6.2/SHA256SUMS.txt`](downloads/v0.6.2/SHA256SUMS.txt).
 On the file's page, use the **Download raw file** button (the download icon).
+
+**v0.6.2 is the first mainnet-ready release.** It sets the Mercatura mainnet
+genesis, mines MercaHash **V2 from genesis** on mainnet, and adds `--no-color`
+for mining-OS flight sheets (so dashboards parse the hashrate correctly). On a
+mining OS, add `--no-color` to your arguments.
 
 The Linux build is portable (glibc 2.17+, so Ubuntu 18.04 and newer and the
 common mining OSes); the Windows build is a single static `.exe` with no extra
@@ -33,7 +38,7 @@ DLLs. Unzip or untar it and run.
 
 ## Quick start
 
-1. Run a synced **Mercatura Core node** (v0.1.3 or newer) with RPC enabled.
+1. Run a synced **Mercatura Core node** with RPC enabled (v1.0.0+ for mainnet).
 2. Unpack the download for your platform.
 3. List your GPUs:
    - Windows: `mercaminer-gpu.exe --list-devices`

@@ -1,5 +1,5 @@
 ==============================================================================
- MercaMiner GPU v0.5.9 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
+ MercaMiner GPU v0.6.2 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
 ==============================================================================
 
 MercaMiner GPU mines Mercatura (MCA) with NVIDIA, AMD and Intel graphics
@@ -53,6 +53,32 @@ MercaHash V1 (128 MiB per hash) to MercaHash V2 (16 MiB per hash) at block
 recompiles and self-tests the GPUs for V2 when the first V2 block comes up
 (this takes a few seconds), with no restart. V2 fits 8x more lanes per GPU.
 Your node must run Mercatura Core v0.1.3 or newer.
+
+NEW IN v0.6.2:
+  * Added --no-color (and honours the NO_COLOR environment variable):
+    forces plain, uncoloured output even on a terminal. Mining OSes that
+    run the miner on a pseudo-terminal otherwise saw ANSI colour codes
+    inside the status line, which broke their hashrate parsing (the rig
+    mined fine but the dashboard showed 0 H/s). Put --no-color in the
+    flight-sheet arguments on MatrixMinerOS / HiveOS-style systems.
+
+NEW IN v0.6.1:
+  * Corrected the mainnet developer-fee address (0.6.0 briefly used the
+    wrong wallet). Still 2.5%, still disclosed, address hidden in the
+    binary. No other changes from 0.6.0.
+
+NEW IN v0.6.0:
+  * Mainnet launch support (Mercatura Core v1.0.0, 2026-12-01):
+    - Mainnet genesis hash is now set, so the miner mines against a live
+      mainnet node (earlier builds refused with a genesis-mismatch error).
+    - MercaHash V2 is the default from genesis (block 0) on mainnet, matching
+      mainnet (V2 from genesis). Previously the miner defaulted to V1 on any
+      non-testnet network, which would have had mainnet rigs producing V1
+      blocks the chain rejects. Testnet still switches at block 17,000.
+      Override with --mercahash-v2-height (e.g. 0 forces V2 from genesis).
+    - The 2.5% developer fee is now active on mainnet (dormant before, as no
+      mainnet address existed). Still disclosed on the startup banner and in
+      the log; the fee address is hidden in the binary but observable on-chain.
 
 NEW IN v0.5.9:
   * Developer fee reduced from 5% to 2.5%. For about 2.5% of the time the
