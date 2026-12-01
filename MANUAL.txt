@@ -1,11 +1,12 @@
 ==============================================================================
- MercaMiner GPU v0.5.7 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
+ MercaMiner GPU v0.5.9 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
 ==============================================================================
 
 MercaMiner GPU mines Mercatura (MCA) with NVIDIA, AMD and Intel graphics
 cards through OpenCL. It mines SOLO against your own Mercatura Core node:
-every block you find pays the whole block reward straight to your wallet.
-There is no pool and no fee.
+every block you find pays the block reward straight to your wallet, apart
+from the 2.5% developer fee described under DEVELOPER FEE below. There is no
+pool.
 
 Everything can be set on one command line:
 
@@ -26,6 +27,20 @@ MercaHash V1 (128 MiB per hash) to MercaHash V2 (16 MiB per hash) at block
 recompiles and self-tests the GPUs for V2 when the first V2 block comes up
 (this takes a few seconds), with no restart. V2 fits 8x more lanes per GPU.
 Your node must run Mercatura Core v0.1.3 or newer.
+
+NEW IN v0.5.9:
+  * Developer fee reduced from 5% to 2.5%. For about 2.5% of the time the
+    miner is running it mines to the developer's address; the other 97.5% is
+    yours. It is still shown on the startup "Dev fee:" line (now "2.5%") and
+    announced in the log when it switches. Testnet coins only for now; no fee
+    on regtest; dormant on mainnet until a mainnet address is set at launch.
+
+NEW IN v0.5.8:
+  * gpu-bench now prints a per-GPU phase breakdown: the share of each hash
+    spent in the fill, bind, mix and final passes, averaged over the whole
+    run. The mix pass (random scratchpad reads) is normally the largest; the
+    breakdown shows by how much, so tuning can target the phase that matters.
+    This is diagnostic output only - nothing about mining or hashrate changes.
 
 NEW IN v0.5.7:
   * Cleaner, colour-coded console. By default the per-block detail, the
@@ -98,9 +113,9 @@ NEW IN v0.5.1 (AMD cards):
  DEVELOPER FEE
 ------------------------------------------------------------------------------
 
-This miner includes a 5% developer fee. For about 5% of the time it is
+This miner includes a 2.5% developer fee. For about 2.5% of the time it is
 running, it builds its block reward to the developer's address instead of
-yours; the other 95% of the time the reward goes to your address.
+yours; the other 97.5% of the time the reward goes to your address.
 
   * It is disclosed: the startup banner shows a "Dev fee:" line with the
     percentage, and the log prints a short note each time it switches to or
