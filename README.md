@@ -49,12 +49,12 @@ hashrate.
 
 | GPU | Hashrate | Power | Efficiency | Overclock | Temp | Source |
 | --- | ---: | ---: | ---: | --- | ---: | --- |
-| RTX 3090 (24 GB) | 8.7–8.8 kH/s | 286 W | 31 H/s/W | core 1700 · fan 95% | 64 °C | CodeGenesisAI |
-| RX 6800 XT (16 GB) | 4.2 kH/s | 135 W | 31 H/s/W | stock clocks · fan 50% | 56 °C | CodeGenesisAI |
-| RTX 3080 (10 GB) | 3.7 kH/s | 140 W | 27 H/s/W | core 1700 · mem 5001 · fan 90% | 55 °C | CodeGenesisAI |
-| RTX 3060 Ti (8 GB) | 3.7 kH/s | 123 W | 30 H/s/W | core 1800 · fan 90% | 45 °C | CodeGenesisAI |
-| RTX 2070 (8 GB) | 2.6 kH/s | 108 W | 24 H/s/W | PL 125 W · core 1470 · fan 100% | 64 °C | CodeGenesisAI |
-| RX 5700 XT (8 GB) | 2.3 kH/s | 69 W | 33 H/s/W | stock clocks · fan 50% | 60 °C | CodeGenesisAI |
+| RTX&nbsp;3090&nbsp;(24&nbsp;GB) | 8.9–9.2&nbsp;kH/s | 286&nbsp;W | 31&nbsp;H/s/W | core&nbsp;1700&nbsp;·&nbsp;fan&nbsp;95% | 64&nbsp;°C | CodeGenesisAI |
+| RX&nbsp;6800&nbsp;XT&nbsp;(16&nbsp;GB) | 4.2&nbsp;kH/s | 135&nbsp;W | 31&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 56&nbsp;°C | CodeGenesisAI |
+| RTX&nbsp;3080&nbsp;(10&nbsp;GB) | 3.7&nbsp;kH/s | 140&nbsp;W | 27&nbsp;H/s/W | core&nbsp;1700&nbsp;·&nbsp;mem&nbsp;5001&nbsp;·&nbsp;fan&nbsp;90% | 55&nbsp;°C | CodeGenesisAI |
+| RTX&nbsp;3060&nbsp;Ti&nbsp;(8&nbsp;GB) | 3.7&nbsp;kH/s | 123&nbsp;W | 30&nbsp;H/s/W | core&nbsp;1800&nbsp;·&nbsp;fan&nbsp;90% | 45&nbsp;°C | CodeGenesisAI |
+| RTX&nbsp;2070&nbsp;(8&nbsp;GB) | 2.6&nbsp;kH/s | 108&nbsp;W | 24&nbsp;H/s/W | PL&nbsp;125&nbsp;W&nbsp;·&nbsp;core&nbsp;1470&nbsp;·&nbsp;fan&nbsp;100% | 64&nbsp;°C | CodeGenesisAI |
+| RX&nbsp;5700&nbsp;XT&nbsp;(8&nbsp;GB) | 2.3&nbsp;kH/s | 69&nbsp;W | 33&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 60&nbsp;°C | CodeGenesisAI |
 
 **Best efficiency:** the **RX 5700 XT (33 H/s/W)** and **RX 6800 XT (31 H/s/W)**
 lead on hash‑per‑watt — and both run at **stock clocks**, so there's likely more
