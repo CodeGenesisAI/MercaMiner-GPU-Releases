@@ -50,16 +50,16 @@ hashrate.
 | GPU | Hashrate | Power | Efficiency | Overclock | Temp |
 | --- | ---: | ---: | ---: | --- | ---: |
 | RTX&nbsp;3090&nbsp;(24&nbsp;GB) | 8.9–9.2&nbsp;kH/s | 286&nbsp;W | 31&nbsp;H/s/W | core&nbsp;1700&nbsp;·&nbsp;fan&nbsp;95% | 64&nbsp;°C |
+| RTX&nbsp;3080&nbsp;(10&nbsp;GB) | 4.9&nbsp;kH/s | 174&nbsp;W | 28&nbsp;H/s/W | core&nbsp;1700&nbsp;·&nbsp;fan&nbsp;90% | 59&nbsp;°C |
 | RX&nbsp;6800&nbsp;XT&nbsp;(16&nbsp;GB) | 4.2&nbsp;kH/s | 135&nbsp;W | 31&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 56&nbsp;°C |
-| RTX&nbsp;3080&nbsp;(10&nbsp;GB) | 3.7&nbsp;kH/s | 140&nbsp;W | 27&nbsp;H/s/W | core&nbsp;1700&nbsp;·&nbsp;mem&nbsp;5001&nbsp;·&nbsp;fan&nbsp;90% | 55&nbsp;°C |
 | RTX&nbsp;3060&nbsp;Ti&nbsp;(8&nbsp;GB) | 3.7&nbsp;kH/s | 123&nbsp;W | 30&nbsp;H/s/W | core&nbsp;1800&nbsp;·&nbsp;fan&nbsp;90% | 45&nbsp;°C |
 | RTX&nbsp;2070&nbsp;(8&nbsp;GB) | 2.6&nbsp;kH/s | 108&nbsp;W | 24&nbsp;H/s/W | PL&nbsp;125&nbsp;W&nbsp;·&nbsp;core&nbsp;1470&nbsp;·&nbsp;fan&nbsp;100% | 64&nbsp;°C |
 | RX&nbsp;5700&nbsp;XT&nbsp;(8&nbsp;GB) | 2.3&nbsp;kH/s | 69&nbsp;W | 33&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 60&nbsp;°C |
 
 **Best efficiency:** the **RX 5700 XT (33 H/s/W)** and **RX 6800 XT (31 H/s/W)**
-lead on hash‑per‑watt — and both run at **stock clocks**, so there's likely more
-to gain by tuning. The **RX 6800 XT** is the value standout: it out‑hashes the
-RTX 3080 and 3060 Ti while drawing only 135 W.
+lead on hash‑per‑watt — and both still run at **stock clocks**, so there's likely
+more to gain by tuning them. On raw speed the **RTX 3080** jumps to second once
+memory is pushed.
 
 AMD cards run at stock core/memory clocks (clock control is NVIDIA‑focused; on
 Linux the miner still reads AMD temperature and power through the amdgpu driver).
