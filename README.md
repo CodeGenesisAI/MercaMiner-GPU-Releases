@@ -44,22 +44,28 @@ DLLs. Unzip or untar it and run.
 Real‑world results on **MercaHash V2** (mainnet), at stable 24/7 settings — not
 pushed to the limit. MercaHash is memory‑heavy, so hashrate tracks memory
 bandwidth more than core clock, and undervolting for efficiency costs very
-little. Power is the card's own measured draw (not wall power).
+little. Power is the card's own measured draw (not wall power). Sorted by
+hashrate.
 
-| GPU | Hashrate | Power | Efficiency | Overclock | Temp |
-| --- | ---: | ---: | ---: | --- | ---: |
-| RTX 3090 (24 GB) | 8.8 kH/s | 286 W | 31 H/s/W | core 1700 · fan 95% | 64 °C |
-| RX 6800 XT (16 GB) | 4.2 kH/s | 135 W | 31 H/s/W | stock clocks · fan 50% | 56 °C |
-| RTX 3080 (10 GB) | 3.7 kH/s | 140 W | 27 H/s/W | core 1700 · mem 5001 · fan 90% | 55 °C |
-| RTX 3060 Ti (8 GB) | 3.7 kH/s | 123 W | 30 H/s/W | core 1800 · fan 90% | 45 °C |
-| RTX 2070 (8 GB) | 2.6 kH/s | 108 W | 24 H/s/W | PL 125 W · core 1470 · fan 100% | 64 °C |
-| RX 5700 XT (8 GB) | 2.3 kH/s | 69 W | 33 H/s/W | stock clocks · fan 50% | 60 °C |
+| GPU | Hashrate | Power | Efficiency | Overclock | Temp | Source |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| RTX 3090 (24 GB) | 8.7–8.8 kH/s | 286 W | 31 H/s/W | core 1700 · fan 95% | 64 °C | CodeGenesisAI |
+| RX 6800 XT (16 GB) | 4.2 kH/s | 135 W | 31 H/s/W | stock clocks · fan 50% | 56 °C | CodeGenesisAI |
+| RTX 3080 (10 GB) | 3.7 kH/s | 140 W | 27 H/s/W | core 1700 · mem 5001 · fan 90% | 55 °C | CodeGenesisAI |
+| RTX 3060 Ti (8 GB) | 3.7 kH/s | 123 W | 30 H/s/W | core 1800 · fan 90% | 45 °C | CodeGenesisAI |
+| RTX 2070 (8 GB) | 2.6 kH/s | 108 W | 24 H/s/W | PL 125 W · core 1470 · fan 100% | 64 °C | CodeGenesisAI |
+| RX 5700 XT (8 GB) | 2.3 kH/s | 69 W | 33 H/s/W | stock clocks · fan 50% | 60 °C | CodeGenesisAI |
+
+**Best efficiency:** the **RX 5700 XT (33 H/s/W)** and **RX 6800 XT (31 H/s/W)**
+lead on hash‑per‑watt — and both run at **stock clocks**, so there's likely more
+to gain by tuning. The **RX 6800 XT** is the value standout: it out‑hashes the
+RTX 3080 and 3060 Ti while drawing only 135 W.
 
 AMD cards run at stock core/memory clocks (clock control is NVIDIA‑focused; on
 Linux the miner still reads AMD temperature and power through the amdgpu driver).
 
 **Running MercaMiner?** Share your GPU, hashrate and settings on Discord and
-we'll add them to the table.
+we'll add them to the table (with credit in the Source column).
 
 ## Quick start
 
