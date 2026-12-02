@@ -1,25 +1,28 @@
 # MercaMiner GPU — downloads
 
-Solo OpenCL GPU miner for **Mercatura (MCA)**: MercaHash V1 and V2, NVIDIA and
-AMD, Windows and Linux. This repository hosts the ready-to-run downloads and the
-user manual. It does not contain source code.
+Solo **and pool** OpenCL GPU miner for **Mercatura (MCA)**: MercaHash V1 and V2,
+NVIDIA and AMD, Windows and Linux. This repository hosts the ready-to-run
+downloads and the user manual. It does not contain source code.
 
 > ⚠️ **Use at your own risk** — GPU mining stresses hardware and can damage it. No warranty, no liability. See [Disclaimer](#disclaimer).
 
-## Download — v0.6.2
+## Download — v0.8.0
 
 | Platform | File |
 | --- | --- |
-| Windows (64-bit) | [`MercaMiner-GPU-v0.6.2-win64.zip`](downloads/v0.6.2/MercaMiner-GPU-v0.6.2-win64.zip) |
-| Linux (64-bit) | [`MercaMiner-GPU-v0.6.2-linux-x64.tar.gz`](downloads/v0.6.2/MercaMiner-GPU-v0.6.2-linux-x64.tar.gz) |
+| Windows (64-bit) | [`MercaMiner-GPU-v0.8.0-win64.zip`](downloads/v0.8.0/MercaMiner-GPU-v0.8.0-win64.zip) |
+| Linux (64-bit) | [`MercaMiner-GPU-v0.8.0-linux-x64.tar.gz`](downloads/v0.8.0/MercaMiner-GPU-v0.8.0-linux-x64.tar.gz) |
 
-SHA-256 checksums: [`downloads/v0.6.2/SHA256SUMS.txt`](downloads/v0.6.2/SHA256SUMS.txt).
+SHA-256 checksums: [`downloads/v0.8.0/SHA256SUMS.txt`](downloads/v0.8.0/SHA256SUMS.txt).
 On the file's page, use the **Download raw file** button (the download icon).
 
-**v0.6.2 is the first mainnet-ready release.** It sets the Mercatura mainnet
-genesis, mines MercaHash **V2 from genesis** on mainnet, and adds `--no-color`
-for mining-OS flight sheets (so dashboards parse the hashrate correctly). On a
-mining OS, add `--no-color` to your arguments.
+**v0.8.0 adds pool mining.** Point `-o` at a Bitcoin-family Stratum pool
+(`stratum+tcp://HOST:PORT`) to mine shares to a pool, or keep pointing it at
+your own node's RPC to mine solo — the mode is chosen by the URL. The 2.5%
+developer fee now applies in pool mode too. This release also cleans up the
+pool console so the status and per-GPU lines group together, and (since v0.6.2)
+sets the Mercatura mainnet genesis and mines MercaHash **V2 from genesis** on
+mainnet. On a mining OS, add `--no-color` to your arguments.
 
 The Linux build is portable (glibc 2.17+, so Ubuntu 18.04 and newer and the
 common mining OSes); the Windows build is a single static `.exe` with no extra
@@ -28,7 +31,7 @@ DLLs. Unzip or untar it and run.
 ## Features
 
 - MercaHash **V1 and V2**, with an automatic switch at the fork height
-- **Solo** mining straight to your own Mercatura Core node, no pool (a 2.5% developer fee applies — see below)
+- **Solo** mining straight to your own Mercatura Core node, **or pool** mining via Stratum (`stratum+tcp://`) — chosen by the `-o` URL (a 2.5% developer fee applies in both modes — see below)
 - **Single-line** command style, per-GPU settings, optional config file
 - **NVIDIA + AMD**, multiple GPUs, automatic VRAM sizing
 - NVIDIA core/memory clock, power and fan control; per-GPU **temperature pause** (NVIDIA, and AMD on Linux)
@@ -55,6 +58,14 @@ DLLs. Unzip or untar it and run.
    `start-mining.bat` (`start-mining-admin.bat` for clock control). On Linux,
    edit `start.sh`.
 
+   To **pool mine** instead, point `-o` at a Stratum pool, set `-u` to your
+   wallet (optionally `.worker`), and `-p` to the pool password:
+
+   ```
+   ./mercaminer -a mercahash -o stratum+tcp://POOL_HOST:PORT \
+     -u YOUR_ADDRESS.myrig -p x --gpu-max-temp 71 --api-enable
+   ```
+
 ### Mining OS / flight sheets
 
 Put the command line in the flight sheet's arguments field; the dashboard reads
@@ -67,7 +78,7 @@ The complete option reference, API fields and troubleshooting are in
 
 ## Developer fee
 
-This miner includes a **2.5% developer fee**: for about 2.5% of the time it is running, it mines to the developer's address instead of yours; the other 97.5% goes to your wallet. It is shown at startup on the `Dev fee:` line and noted in the log when it switches. On testnet this is testnet coins (no value); there is no fee on regtest; mainnet has no fee until Mercatura mainnet launches.
+This miner includes a **2.5% developer fee**: for about 2.5% of the time it is running, it mines to the developer's address instead of yours; the other 97.5% goes to your wallet. It applies in **both solo and pool** mode — in solo it is taken in the coinbase, in pool mode it mines a short round to the developer's address on the same pool. It is shown at startup on the `Dev fee:` line and noted in the log when it switches. The fee is active on mainnet; on testnet it is testnet coins (no value) and there is no fee on regtest.
 
 ## Disclaimer
 

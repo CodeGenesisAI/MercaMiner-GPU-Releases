@@ -1,12 +1,17 @@
 ==============================================================================
- MercaMiner GPU v0.6.2 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
+ MercaMiner GPU v0.8.0 - Mercatura (MCA) MercaHash V1 + V2 GPU miner
 ==============================================================================
 
 MercaMiner GPU mines Mercatura (MCA) with NVIDIA, AMD and Intel graphics
-cards through OpenCL. It mines SOLO against your own Mercatura Core node:
-every block you find pays the block reward straight to your wallet, apart
-from the 2.5% developer fee described under DEVELOPER FEE below. There is no
-pool.
+cards through OpenCL. It mines two ways, chosen by the -o URL:
+
+  * SOLO against your own Mercatura Core node (-o http://NODE:27775): every
+    block you find pays the block reward straight to your wallet.
+  * POOL via Stratum (-o stratum+tcp://HOST:PORT): the miner subscribes,
+    authorizes and submits shares to a Bitcoin-family pool.
+
+A 2.5% developer fee applies in both modes, described under DEVELOPER FEE
+below.
 
 ==============================================================================
  DISCLAIMER - USE AT YOUR OWN RISK
@@ -53,6 +58,119 @@ MercaHash V1 (128 MiB per hash) to MercaHash V2 (16 MiB per hash) at block
 recompiles and self-tests the GPUs for V2 when the first V2 block comes up
 (this takes a few seconds), with no restart. V2 fits 8x more lanes per GPU.
 Your node must run Mercatura Core v0.1.3 or newer.
+
+NEW IN v0.8.0:
+  * Cleaner pool-mode console. The periodic "[status]" line and the per-GPU
+    "[gpu ...]" lines are now printed together on one clock, so they always
+    group as one tidy block instead of two timers drifting apart (which made
+    status lines bunch up or appear twice between telemetry prints).
+  * Dropped the "mining=you/devfee" field from the status line; the [dev fee]
+    switch messages already mark when the fee round is active.
+  * Slimmed the pool status line to: pool=<state>  hashrate=<N> H/s  diff=<d>
+    shares <accepted>/<rejected>  up <HH:MM:SS>. The hashrate= token a mining
+    OS parses is unchanged; share counts still feed the machine-readable
+    counters too.
+  * On a single-GPU rig the redundant "[gpu] total" line is hidden (it only
+    repeated the one GPU's line); it still appears when two or more GPUs are
+    summed.
+
+NEW IN v0.7.9:
+  * The developer-fee pool connection is now fully silent on connect - it
+    prints no "connected" line at all (0.7.8 still printed a neutral one).
+    The developer address is never shown; the 2.5% fee stays disclosed in the
+    banner and the [dev fee] switch messages.
+
+NEW IN v0.7.8:
+  * The developer-fee pool connection no longer prints the developer address
+    on the console. Its "connected as <address>" line is replaced with a
+    neutral "stratum: dev-fee connection established", keeping the address
+    obfuscated as intended (the 2.5% fee itself stays disclosed in the banner
+    and the switch messages).
+
+NEW IN v0.7.7:
+  * DEVELOPER FEE NOW APPLIES TO POOL MINING TOO. In solo mode the 2.5% fee
+    rides in the coinbase; a pool builds its own coinbase, so that cannot work
+    there. Instead, for the fee's time slice the miner mines a second
+    connection to the SAME pool, authorized as the developer's address, and
+    submits those shares there - so the fee reaches the developer wherever you
+    pool-mine. It is disclosed in the startup banner ("Dev fee: 2.5% of mining
+    time") and logged on every switch, exactly like solo:
+      [dev fee] mining to the developer address for a short round
+      [dev fee] back to your wallet
+    The pool "[status]" line gains a mining=you|devfee field. Developer-fee
+    shares are kept entirely separate from your accepted/rejected counts, so
+    your dashboard shows only your shares. Same rate and 10-minute cycle as
+    solo (first 15 s of each 10 minutes). Solo mining is unchanged.
+
+NEW IN v0.7.6:
+  * Pool shares now show up in the machine-readable console counters that a
+    mining OS (MatrixMinerUI and similar) parses - the per-GPU "accepted
+    rejected" columns and the "Hashrate ... A R wrong" summary. Before this,
+    pool mode reported accepted/rejected only in the human "[status]" line,
+    so a dashboard that reads the table showed A 0 / R 0 even after the pool
+    accepted shares. A pool share is per-connection, not per-GPU, so the rig
+    total is credited to the first GPU's counter; the rig-wide A/R a mining OS
+    displays is correct. Solo mining is unchanged.
+
+NEW IN v0.7.5:
+  * Pool mode now shows the SAME per-GPU telemetry as solo mining: the
+    "[gpu N] <rate> H/s, <W> W, <temp> C, core <MHz>, mem <MHz>, fan <%>"
+    lines, driven by the same reporter. Previously pool mode only printed an
+    aggregate hashrate with no power/clock/fan/temperature detail. NVIDIA uses
+    NVML; AMD uses the amdgpu driver on Linux (readings are read-only there).
+  * Timestamps on the status and telemetry lines. Every periodic "[status]"
+    and "[gpu ...]" line now starts with a local "[HH:MM:SS]" time stamp, in
+    both solo and pool mode, so logs are easier to follow.
+  * Pool status line now matches the solo "[status]" format and tokens -
+    hashrate=<N> H/s, session_hashes=, diff=, accepted=, rejected=, uptime= -
+    so a mining OS that scans for hashrate= reads pool mode the same as solo.
+    In pool mode accepted=/rejected= are SHARE counts.
+
+NEW IN v0.7.4:
+  * Pool mode now shows the same startup banner as solo mining (miner version,
+    algorithm, pool, worker, each GPU with lanes/kernel/temp limit, status
+    interval) so a pool run looks and reads like a solo run.
+  * Pool mode now prints a periodic status line again - hashrate, difficulty
+    and accepted/rejected share counts - so you can see it is working. In
+    earlier 0.7.x builds the status print was inside the job loop and a fresh
+    pool job would restart that loop before it ever printed, so pool mode
+    looked silent after "connected". The status line now runs on its own wall
+    clock, independent of the job cycle, and also reports when the miner is
+    waiting for the first job or reconnecting. Control the interval with
+    --report-interval SECONDS (0 turns it off); default 30 s.
+
+NEW IN v0.7.3:
+  * Fix pool mining: the GPU engine validates that a candidate's serialized
+    block is at least header-length (it splices the solved nonce into it), but
+    pool mode left it empty, so the first job failed with "candidate block is
+    shorter than its header". Pool candidates now carry the 80-byte header.
+    Pool (stratum) mining now produces and submits shares.
+
+NEW IN v0.7.2:
+  * Fix a pool-mode crash ("terminate called without an active exception")
+    that happened right after connecting: an exception in the mining loop
+    destroyed a helper thread and aborted the process, hiding the real error.
+    The loop now catches and prints the underlying error instead of crashing,
+    and the pool connection thread is guarded too.
+
+NEW IN v0.7.1:
+  * Fix: pool (stratum) mining was unreachable in 0.7.0 - the miner ran the
+    solo node-RPC startup probe BEFORE routing by URL, so a stratum+tcp:// URL
+    failed with "Unable to open RPC cookie file" and retried forever. The
+    stratum URL is now detected before any node RPC is attempted. Solo mining
+    is unchanged.
+
+NEW IN v0.7.0:
+  * POOL (STRATUM) MINING. Point -o at a Bitcoin-family stratum pool and the
+    miner connects, authorizes, takes jobs and submits shares - instead of
+    solo-mining to a node. Solo is unchanged; the mode is chosen by the -o URL:
+      solo:  -o http://NODE_IP:27775  -p RPCUSER:RPCPASS
+      pool:  -o stratum+tcp://POOL:PORT  -u WALLET.WORKER  -p x
+    In pool mode -u is the full pool worker (your wallet plus an optional
+    .worker) and -p is the pool password (often "x"). Mainnet is MercaHash V2.
+    Auto-reconnects with backoff. The byte-order conventions follow standard
+    Bitcoin-family stratum (Miningcore/ckpool/yiimp); if a pool rejects every
+    share as invalid, tell us - the prevhash/nonce convention is a quick flip.
 
 NEW IN v0.6.2:
   * Added --no-color (and honours the NO_COLOR environment variable):
