@@ -1,2 +1,0 @@
-5e8294bbdf750a539efe3eedd1492ab8052b8f34f4b92ab25f08b3ea34470d8c  MercaMiner-GPU-v0.5.4-win64.zip
-d3b22852c6ad07f78ad67fd23b048c222378419c3caed36af56616895179553f  MercaMiner-GPU-v0.5.4-linux-x64.tar.gz
