@@ -6,23 +6,22 @@ downloads and the user manual. It does not contain source code.
 
 > ⚠️ **Use at your own risk** — GPU mining stresses hardware and can damage it. No warranty, no liability. See [Disclaimer](#disclaimer).
 
-## Download — v0.8.0
+## Download — v0.17.0
 
 | Platform | File |
 | --- | --- |
-| Windows (64-bit) | [`MercaMiner-GPU-v0.8.0-win64.zip`](downloads/v0.8.0/MercaMiner-GPU-v0.8.0-win64.zip) |
-| Linux (64-bit) | [`MercaMiner-GPU-v0.8.0-linux-x64.tar.gz`](downloads/v0.8.0/MercaMiner-GPU-v0.8.0-linux-x64.tar.gz) |
+| Windows (64-bit) | [`MercaMiner-GPU-v0.17.0-windows-x64.zip`](https://github.com/CodeGenesisAI/MercaMiner-GPU-Releases/releases/download/v0.17.0/MercaMiner-GPU-v0.17.0-windows-x64.zip) |
+| Linux (64-bit) | [`MercaMiner-GPU-v0.17.0-linux-x64.tar.gz`](https://github.com/CodeGenesisAI/MercaMiner-GPU-Releases/releases/download/v0.17.0/MercaMiner-GPU-v0.17.0-linux-x64.tar.gz) |
 
-SHA-256 checksums: [`downloads/v0.8.0/SHA256SUMS.txt`](downloads/v0.8.0/SHA256SUMS.txt).
-On the file's page, use the **Download raw file** button (the download icon).
+Every build is on the [Releases page](https://github.com/CodeGenesisAI/MercaMiner-GPU-Releases/releases).
 
-**v0.8.0 adds pool mining.** Point `-o` at a Bitcoin-family Stratum pool
-(`stratum+tcp://HOST:PORT`) to mine shares to a pool, or keep pointing it at
-your own node's RPC to mine solo — the mode is chosen by the URL. The 2.5%
-developer fee now applies in pool mode too. This release also cleans up the
-pool console so the status and per-GPU lines group together, and (since v0.6.2)
-sets the Mercatura mainnet genesis and mines MercaHash **V2 from genesis** on
-mainnet. On a mining OS, add `--no-color` to your arguments.
+**v0.17.0 brings the native CUDA engine to Linux.** NVIDIA 30/40‑series cards now
+run the CUDA kernels on Linux as well as Windows — an RTX 3090 goes from roughly
+9 kH/s (OpenCL) to roughly 15 kH/s. Kernel choice is automatic: Ampere/Ada use
+CUDA, while RTX 20‑series (Turing) and AMD use OpenCL, with an automatic fallback
+so a mixed rig never loses a card. Pool and solo mining (the mode is chosen by the
+`-o` URL), per‑GPU settings and the 2.5% disclosed developer fee are unchanged. On
+a mining OS, add `--no-color` to your arguments.
 
 The Linux build is portable (glibc 2.17+, so Ubuntu 18.04 and newer and the
 common mining OSes); the Windows build is a single static `.exe` with no extra
