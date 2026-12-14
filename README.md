@@ -52,9 +52,9 @@ hashrate.
 | RTX&nbsp;3090&nbsp;(24&nbsp;GB) | 15.3&nbsp;kH/s | 311&nbsp;W | 49&nbsp;H/s/W | core&nbsp;1710&nbsp;·&nbsp;mem&nbsp;9501&nbsp;·&nbsp;fan&nbsp;95% | 64&nbsp;°C |
 | RTX&nbsp;3080&nbsp;(10&nbsp;GB) | 9.8&nbsp;kH/s | 202&nbsp;W | 49&nbsp;H/s/W | core&nbsp;1710&nbsp;·&nbsp;mem&nbsp;9251&nbsp;·&nbsp;fan&nbsp;90% | 55&nbsp;°C |
 | RTX&nbsp;3060&nbsp;Ti&nbsp;(8&nbsp;GB) | 6.8&nbsp;kH/s | 135&nbsp;W | 50&nbsp;H/s/W | core&nbsp;1800&nbsp;·&nbsp;mem&nbsp;6801&nbsp;·&nbsp;fan&nbsp;90% | 41&nbsp;°C |
-| RX&nbsp;6800&nbsp;XT&nbsp;(16&nbsp;GB) | 4.2&nbsp;kH/s | 135&nbsp;W | 31&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 56&nbsp;°C |
+| RX&nbsp;6800&nbsp;XT&nbsp;(16&nbsp;GB) | 4.0&nbsp;kH/s | 184&nbsp;W | 22&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;80% | 42&nbsp;°C |
 | RTX&nbsp;2070&nbsp;(8&nbsp;GB) | 2.6&nbsp;kH/s | 108&nbsp;W | 24&nbsp;H/s/W | PL&nbsp;125&nbsp;W&nbsp;·&nbsp;core&nbsp;1470&nbsp;·&nbsp;fan&nbsp;100% | 64&nbsp;°C |
-| RX&nbsp;5700&nbsp;XT&nbsp;(8&nbsp;GB) | 2.3&nbsp;kH/s | 69&nbsp;W | 33&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;50% | 60&nbsp;°C |
+| RX&nbsp;5700&nbsp;XT&nbsp;(8&nbsp;GB) | 2.3&nbsp;kH/s | 137&nbsp;W | 17&nbsp;H/s/W | stock&nbsp;clocks&nbsp;·&nbsp;fan&nbsp;80% | 61&nbsp;°C |
 
 **Fastest:** the **RTX 3090 Ti (16.6 kH/s)** and **RTX 3090 (15.3 kH/s)** lead on
 raw speed, and the whole NVIDIA 30‑series now also tops hash‑per‑watt
